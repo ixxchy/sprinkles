@@ -61,7 +61,7 @@ public class ESP extends Module {
         int radius = mc.options.getViewDistance().getValue();
         ChunkPos c = mc.player.getChunkPos();
         double range = num("range");
-        Vec3d me = mc.player.getPos();
+        Vec3d me = Util.pos(mc.player);
         for (int cx = c.x - radius; cx <= c.x + radius; cx++)
             for (int cz = c.z - radius; cz <= c.z + radius; cz++) {
                 WorldChunk chunk = mc.world.getChunkManager().getWorldChunk(cx, cz);
@@ -103,7 +103,7 @@ public class ESP extends Module {
             } else continue;
             i++;
 
-            Vec3d off = e.getLerpedPos(tickDelta).subtract(e.getPos());
+            Vec3d off = e.getLerpedPos(tickDelta).subtract(Util.pos(e));
             draw(ctx, tr, e.getBoundingBox().offset(off), col, name, mc.player.distanceTo(e),
                  e instanceof LivingEntity le ? le : null);
         }

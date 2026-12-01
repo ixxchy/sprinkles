@@ -23,6 +23,11 @@ public final class ModuleManager {
         modules.add(new AutoStunSlam());
         modules.add(new Sprint());
         modules.add(new Fullbright());
+        modules.add(new PlayerAlert());
+        modules.add(new AutoEat());
+        modules.add(new AutoWalk());
+        modules.add(new Zoom());
+        modules.add(new Coords());
     }
 
     public static Module get(String name) {
