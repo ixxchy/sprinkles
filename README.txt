@@ -1,7 +1,7 @@
-SPRINKLES v0.4 - by ixxchy
+AURORA v0.5 - by ixxchy
 For cheat-friendly servers only (e.g. donutlarp.net).
 
-RIGHT CTRL opens the module menu. Click a module to turn it on/off.
+RIGHT CTRL opens the Aurora menu: click a module to select it, right-click (or the pill) to toggle, drag sliders to tune every setting.
 Press Right Ctrl again (or Esc) to close it.
 
 Chat commands (start with a dot) for settings and extras:
