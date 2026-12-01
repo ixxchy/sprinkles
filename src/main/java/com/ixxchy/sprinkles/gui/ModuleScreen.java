@@ -56,7 +56,7 @@ public class ModuleScreen extends Screen {
         int px = panelX(), py = panelY(), pw = panelW(), ph = panelH();
 
         ctx.drawTextWithShadow(textRenderer, "SPRINKLES", px + 12, py + 14, ACCENT);
-        String ver = "v0.3.0";
+        String ver = "v0.3.1";
         ctx.drawTextWithShadow(textRenderer, ver, px + 12 + textRenderer.getWidth("SPRINKLES ") , py + 14, 0xFF7A6A80);
 
         int active = 0;
@@ -73,17 +73,18 @@ public class ModuleScreen extends Screen {
         return false;
     }
 
-    /** A module card: name, description, ON/OFF pill. Extends ButtonWidget so clicks and focus work as normal. */
+    /** A module card. Extends ButtonWidget so clicks work as normal; drawIcon runs after the vanilla
+     *  button texture and paints an opaque card over it. */
     private final class Card extends ButtonWidget {
         private final Module module;
 
         Card(int x, int y, Module module) {
-            super(x, y, CARD_W, CARD_H, Text.literal(module.name), btn -> module.toggle(), DEFAULT_NARRATION_SUPPLIER);
+            super(x, y, CARD_W, CARD_H, net.minecraft.text.Text.literal(module.name), btn -> module.toggle(), DEFAULT_NARRATION_SUPPLIER);
             this.module = module;
         }
 
         @Override
-        public void renderWidget(DrawContext ctx, int mouseX, int mouseY, float delta) {
+        public void drawIcon(DrawContext ctx, int mouseX, int mouseY, float delta) {
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             boolean on = module.isEnabled();
             boolean hover = isHovered();
@@ -91,7 +92,13 @@ public class ModuleScreen extends Screen {
             int bg = on ? (hover ? 0xFF3A1F44 : 0xFF2C1834) : (hover ? 0xFF2A2630 : 0xFF1C1922);
             ctx.fill(x, y, x + w, y + h, bg);
             ctx.fill(x, y, x + 3, y + h, on ? ACCENT : 0xFF3C3744);
-            if (hover) ctx.drawBorder(x, y, w, h, 0x80FF69B4);
+            if (hover) {
+                int bc = 0xB0FF69B4;
+                ctx.fill(x, y, x + w, y + 1, bc);
+                ctx.fill(x, y + h - 1, x + w, y + h, bc);
+                ctx.fill(x, y, x + 1, y + h, bc);
+                ctx.fill(x + w - 1, y, x + w, y + h, bc);
+            }
 
             ctx.drawTextWithShadow(textRenderer, module.name, x + 10, y + 7, on ? 0xFFFFFFFF : 0xFFC4BCCB);
             String desc = textRenderer.trimToWidth(module.description, w - 20);
