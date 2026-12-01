@@ -23,8 +23,26 @@ public final class Hud {
         int width = ctx.getScaledWindowWidth();
         int y = 4;
         for (Module m : active) {
-            ctx.drawTextWithShadow(tr, m.name, width - tr.getWidth(m.name) - 4, y, 0xFFFFFFFF);
-            y += 10;
+            int tw = tr.getWidth(m.name);
+            int x = width - tw - 6;
+            ctx.fill(x - 3, y - 1, width, y + 10, 0x90000000);
+            ctx.fill(width - 2, y - 1, width, y + 10, 0xFFFF69B4);
+            ctx.drawTextWithShadow(tr, m.name, x, y + 1, 0xFFFFFFFF);
+            y += 11;
         }
+
+        Module coords = ModuleManager.get("Coords");
+        if (coords != null && coords.isEnabled() && Util.mc.player != null) {
+            var pl = Util.mc.player;
+            String dir = pl.getHorizontalFacing().asString();
+            String text = (int) Math.floor(pl.getX()) + ", " + (int) Math.floor(pl.getY()) + ", "
+                + (int) Math.floor(pl.getZ()) + "  " + dir;
+            int h = ctx.getScaledWindowHeight();
+            ctx.fill(2, h - 14, tr.getWidth(text) + 8, h - 2, 0x90000000);
+            ctx.fill(2, h - 14, 4, h - 2, 0xFFFF69B4);
+            ctx.drawTextWithShadow(tr, text, 7, h - 12, 0xFFFFFFFF);
+        }
+
+        Waypoints.render(ctx);
     }
 }
