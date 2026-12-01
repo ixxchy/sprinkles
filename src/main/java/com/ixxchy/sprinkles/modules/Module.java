@@ -2,6 +2,7 @@ package com.ixxchy.sprinkles.modules;
 
 import com.ixxchy.sprinkles.Util;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -33,4 +34,7 @@ public abstract class Module {
     public void onEnable() {}
     public void onDisable() {}
     public void onTick() {}
+
+    /** NEW: called every frame from Hud.render while the module is on. */
+    public void onRender(DrawContext ctx, float tickDelta) {}
 }

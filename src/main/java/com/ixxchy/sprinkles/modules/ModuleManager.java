@@ -12,6 +12,9 @@ public final class ModuleManager {
 
     public static void init() {
         modules.add(new BaseFinder());
+        modules.add(new ESP());
+        modules.add(new Tracers());
+        modules.add(new Radar());
         modules.add(new KillAura());
         modules.add(new AutoTotem());
         modules.add(new AutoCrystal());
@@ -20,11 +23,6 @@ public final class ModuleManager {
         modules.add(new AutoStunSlam());
         modules.add(new Sprint());
         modules.add(new Fullbright());
-        modules.add(new PlayerAlert());
-        modules.add(new AutoEat());
-        modules.add(new AutoWalk());
-        modules.add(new Zoom());
-        modules.add(new Coords());
     }
 
     public static Module get(String name) {
